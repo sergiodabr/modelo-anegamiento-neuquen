@@ -1,0 +1,9 @@
+{
+  "title": "Modelo abierto de susceptibilidad a anegamientos pluviales de la ciudad de Neuquén (nivel 1)",
+  "upload_type": "software",
+  "description": "Script reproducible en R que estima, a partir de un modelo digital de elevación, dónde se acumula y por dónde escurre el agua de lluvia en la ciudad de Neuquén (Argentina); evalúa escenarios de lluvia, de río alto y de obras de desagüe, y los cruza con calles, equipamientos, barrios y la red de transporte público COLE. Incluye validación contra puntos observados. Datos: Copernicus DEM GLO-30, OpenStreetMap (ODbL), AIC.",
+  "creators": [{"name": "APELLIDO, NOMBRE", "affiliation": "INSTITUCIÓN"}],
+  "license": "MIT",
+  "keywords": ["anegamientos", "inundaciones urbanas", "Neuquén", "hidrología urbana", "R", "WhiteboxTools", "OpenStreetMap"],
+  "language": "spa"
+}

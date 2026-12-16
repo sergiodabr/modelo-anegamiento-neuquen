@@ -1,0 +1,7 @@
+salida_anegamiento/
+renv/library/
+renv/staging/
+.Rhistory
+.RData
+.Rproj.user/
+*.tif
