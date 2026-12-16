@@ -1,0 +1,36 @@
+CAPAS PARA QGIS – TRANSPORTE PÚBLICO DE NEUQUÉN (COLE)
+Sistema de referencia: POSGAR 2007 / Argentina faja 2 (EPSG:5344), en metros.
+QGIS reproyecta al vuelo; para medir distancias y áreas conviene trabajar en este CRS.
+Codificación de texto: UTF-8 (archivos .cpg incluidos).
+
+recorridos.shp   70 recorridos (cada ramal en ida y en vuelta)
+  osm_id, ref, linea, ramal, sentido, nombre, operador, km, paradas (cargadas en OSM)
+  pax_lin25 / pxdia_l25: usos SUBE 2025 de la LÍNEA completa (se repite en todos sus recorridos; no sumar).
+
+lineas.shp       31 líneas (multilínea con todos sus recorridos)
+  km_ciclo: ida + vuelta del ramal principal
+  pax_2024, pax_2025: usos SUBE anuales
+  pax_eo25, pax_eo26: usos SUBE enero–octubre 2025 y 2026; var_eo: variación
+  share25: participación 2025; pxdia25: usos por día 2025; pxdia_km: usos por día por km de ciclo (productividad)
+
+paradas.shp      1.075 paradas; lineas (texto), n_lineas, n_recorr (cantidad de recorridos que la sirven)
+hex_h3_r8.shp    hexágonos H3 de resolución 8 (~0,74 km²) con paradas, líneas y pasadas de recorridos
+cobertura_400m.shp  superficie a 400 m o menos de una parada (radio de caminata habitual)
+
+sube_mensual_por_linea.csv  usos SUBE por mes y línea (ene 2024 – dic 2026 parcial)
+sube_diario_total.csv       usos SUBE por día de todo el sistema (vacío = día sin dato en la fuente)
+
+ADVERTENCIAS
+- Desde noviembre de 2025 los usos SUBE caen sin que caiga el servicio: Neuquén habilitó en 2025 el pago
+  con tarjeta bancaria y QR. El dataset SUBE refleja una parte creciente pero no total de los viajes.
+  Usar las cifras de 2026 como tendencia relativa entre líneas, no como pasajeros totales.
+- Varias líneas (2, 13, 15, 17, 19, 30) tienen pocas paradas cargadas en OpenStreetMap.
+- Datos SUBE desde 11/2026 son preliminares.
+
+Fuentes: © colaboradores de OpenStreetMap (ODbL) · SUBE, Secretaría de Transporte de la Nación (CC BY 4.0).
+
+IDEAS DE ANÁLISIS
+- Unir hex_h3_r8 con población del Censo 2022 por radio censal (INDEC) para medir población sin cobertura.
+- Densidad de servicio: contar recorridos por tramo de calle (Herramientas > Superposición).
+- Accesibilidad a hospitales, escuelas y universidades: buffer o isócronas desde paradas.
+- Productividad por línea: simbolizar lineas.shp por pxdia_km.
